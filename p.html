@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gombalan Manis untuk Kamu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffe4e1;
+            padding: 50px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            position: relative;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #ff69b4;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #ff1493;
+        }
+        .button-container {
+            margin-top: 20px;
+            position: relative;
+        }
+        #noButton {
+            position: absolute;
+            left: 50px;
+            transition: all 0.3s ease;
+        }
+        img {
+            width: 150px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img id="gif" src="https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif" alt="Gif lucu">
+        <h2 id="pertanyaan">Klik tombol untuk melihat pertanyaan!</h2>
+        <div class="button-container">
+            <button onclick="tampilkanPertanyaan()">Pertanyaan Baru</button>
+            <button onclick="jawabYa()">Ya</button>
+            <button id="noButton" onclick="pindahTombol()">Tidak</button>
+        </div>
+    </div>
+    
+    <script>
+        const pertanyaanList = [
+            "Kenapa aku nggak bisa berhenti mikirin kamu?",
+            "Kalau aku jadi peta, kamu mau jadi arahnya?",
+            "Kenapa setiap kali aku lihat kamu, dunia terasa lebih indah?",
+            "Kamu percaya cinta pada pandangan pertama atau aku harus lewat lagi?",
+            "Apa yang lebih manis dari senyumanmu?",
+            "Jika aku lebah, bolehkah aku menghisap manisnya cintamu?",
+            "Kenapa matahari terbenam lebih indah saat aku bersamamu?",
+            "Kalau kamu jadi lagu, aku akan repeat terus sepanjang hari!",
+            "Aku seperti WiFi, selalu mencari sinyal cintamu!",
+            "Apakah kamu punya peta? Karena aku tersesat dalam matamu!"
+        ];
+        
+        const gifList = [
+            "https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif",
+            "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif",
+            "https://media.giphy.com/media/l4FGI8GoTL7N4DsyI/giphy.gif",
+            "https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif",
+            "https://media.giphy.com/media/xT9Igl3Vmp8bM4F0R6/giphy.gif",
+            "https://media.giphy.com/media/3o6ZsWm5PcoNa3VaSI/giphy.gif",
+            "https://media.giphy.com/media/xT1XGzEIoP5pP4vYta/giphy.gif",
+            "https://media.giphy.com/media/26ufcYAkp1NaS9DYg/giphy.gif",
+            "https://media.giphy.com/media/l1J3pT7PfLgSRMnFC/giphy.gif",
+            "https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif"
+        ];
+        
+        function tampilkanPertanyaan() {
+            const randomIndex = Math.floor(Math.random() * pertanyaanList.length);
+            document.getElementById("pertanyaan").innerText = pertanyaanList[randomIndex];
+            document.getElementById("gif").src = gifList[randomIndex];
+        }
+        
+        function jawabYa() {
+            alert("Yay! Aku senang kamu setuju! 😍");
+        }
+        
+        function pindahTombol() {
+            const noButton = document.getElementById("noButton");
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 200 - 100;
+            noButton.style.transform = `translate(${x}px, ${y}px)`;
+        }
+    </script>
+</body>
+</html>
